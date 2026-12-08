@@ -10,7 +10,7 @@ const { fullName, title, institute, description, profilePicture } =
 const instituteLabel = institute?.replace(/^the\s+/i, "");
 ---
 
-<div class="flex flex-col-reverse sm:flex-row sm:items-start gap-8 w-full">
+<div class="flex flex-col-reverse sm:flex-row sm:items-start gap-10 w-full">
   <div class="flex-1">
     <h1 class="text-3xl md:text-4xl font-semibold tracking-tight mb-2">
       {fullName}
@@ -40,9 +40,16 @@ const instituteLabel = institute?.replace(/^the\s+/i, "");
     </div>
     <OutsideWorkModal />
   </div>
-  <Image
-    src={profilePicture}
-    alt={fullName}
-    class="size-28 md:size-36 rounded-full object-cover shrink-0"
-  />
+  <div class="relative shrink-0 self-center sm:self-start w-40 md:w-48">
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 translate-x-2 translate-y-2 rotate-3 rounded-2xl bg-secondary/40"
+    >
+    </div>
+    <Image
+      src={profilePicture}
+      alt={fullName}
+      class="relative w-full aspect-[4/5] rounded-2xl object-cover"
+    />
+  </div>
 </div>
